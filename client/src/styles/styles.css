@@ -761,3 +761,18 @@ nav a {
 .nav-link:hover .map-icon {
   content: url('../images/map.png');
 }
+
+.router-page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+.router-page-overlay {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 20px 80px;
+}

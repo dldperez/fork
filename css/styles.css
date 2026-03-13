@@ -363,3 +363,20 @@ border-radius:10px;
     grid-template-columns: 1fr;
   }
 }
+.router-page-bg {
+  min-height: 100vh;
+  background-image: linear-gradient(
+      rgba(245, 245, 245, 0.88),
+      rgba(245, 245, 245, 0.88)
+    ),
+    url("/images/router-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.router-page-overlay {
+  min-height: 100vh;
+  padding: 30px 20px 60px;
+}

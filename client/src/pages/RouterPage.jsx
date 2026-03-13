@@ -63,7 +63,6 @@ export default function RouterPage() {
 
   return (
     <>
-      {/* ================= Header / Navbar ================= */}
       <header>
         <div className="navbar">
           <div className="logo">
@@ -76,190 +75,193 @@ export default function RouterPage() {
             <span>PLDT Smart Support</span>
           </div>
 
-         <nav>
-  {/* Home */}
-  <Link
-    to="/"
-    className="nav-link"
-    onMouseEnter={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/home.png`;
-    }}
-    onMouseLeave={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/home white.png`;
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}images/home white.png`}
-      alt="Home"
-      className="nav-icon"
-    />
-    <span>Home</span>
-  </Link>
+          <nav>
+            <Link
+              to="/"
+              className="nav-link"
+              onMouseEnter={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/home.png`;
+              }}
+              onMouseLeave={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/home white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/home white.png`}
+                alt="Home"
+                className="nav-icon"
+              />
+              <span>Home</span>
+            </Link>
 
-  {/* Chat */}
-  <Link
-    to="/chat"
-    className="nav-link"
-    onMouseEnter={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/chat.png`;
-    }}
-    onMouseLeave={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/chat white.png`;
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}images/chat white.png`}
-      alt="Chat"
-      className="nav-icon"
-    />
-    <span>Chat Support</span>
-  </Link>
+            <Link
+              to="/chat"
+              className="nav-link"
+              onMouseEnter={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/chat.png`;
+              }}
+              onMouseLeave={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/chat white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/chat white.png`}
+                alt="Chat"
+                className="nav-icon"
+              />
+              <span>Chat Support</span>
+            </Link>
 
-  {/* Outage Map */}
-  <Link
-    to="/outage"
-    className="nav-link"
-    onMouseEnter={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/map.png`;
-    }}
-    onMouseLeave={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/map white.png`;
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}images/map white.png`}
-      alt="Outage Map"
-      className="nav-icon"
-    />
-    <span>Outage Map</span>
-  </Link>
+            <Link
+              to="/outage"
+              className="nav-link"
+              onMouseEnter={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/map.png`;
+              }}
+              onMouseLeave={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/map white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/map white.png`}
+                alt="Outage Map"
+                className="nav-icon"
+              />
+              <span>Outage Map</span>
+            </Link>
 
-  {/* Router */}
-  <Link
-    to="/router"
-    className="nav-link"
-    onMouseEnter={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/router.png`;
-    }}
-    onMouseLeave={e => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/router white.png`;
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}images/router white.png`}
-      alt="Router Setup"
-      className="nav-icon"
-    />
-    <span>Router Setup</span>
-  </Link>
+            <Link
+              to="/router"
+              className="nav-link"
+              onMouseEnter={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/router.png`;
+              }}
+              onMouseLeave={(e) => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/router white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/router white.png`}
+                alt="Router Setup"
+                className="nav-icon"
+              />
+              <span>Router Setup</span>
+            </Link>
 
-  {/* Login */}
-  {!token ? (
-    <Link
-      to="/login"
-      className="nav-link auth"
-      onMouseEnter={e => {
-        const img = e.currentTarget.querySelector("img");
-        img.src = `${import.meta.env.BASE_URL}images/login.png`;
-      }}
-      onMouseLeave={e => {
-        const img = e.currentTarget.querySelector("img");
-        img.src = `${import.meta.env.BASE_URL}images/login white.png`;
-      }}
-    >
-      <img
-        src={`${import.meta.env.BASE_URL}images/login white.png`}
-        alt="Sign In"
-        className="nav-icon"
-      />
-      <span>Sign In</span>
-    </Link>
-  ) : null}
-</nav>
+            {!token ? (
+              <Link
+                to="/login"
+                className="nav-link auth"
+                onMouseEnter={(e) => {
+                  const img = e.currentTarget.querySelector("img");
+                  img.src = `${import.meta.env.BASE_URL}images/login.png`;
+                }}
+                onMouseLeave={(e) => {
+                  const img = e.currentTarget.querySelector("img");
+                  img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+                }}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}images/login white.png`}
+                  alt="Sign In"
+                  className="nav-icon"
+                />
+                <span>Sign In</span>
+              </Link>
+            ) : null}
+          </nav>
         </div>
       </header>
 
-      {/* ================= Router Section ================= */}
-      <section className="router-section">
-        <h1>Cisco Router Configuration & Troubleshooting</h1>
+      <div
+        className="router-page-bg"
+        style={{
+          backgroundImage: `linear-gradient(rgba(245, 245, 245, 0.88), rgba(245, 245, 245, 0.88)), url(${import.meta.env.BASE_URL}images/router-bg.jpg)`,
+        }}
+      >
+        <div className="router-page-overlay">
+          <section className="router-section">
+            <h1>Cisco Router Configuration & Troubleshooting</h1>
 
-        <div className="router-card">
-          {!currentNode ? (
-            <p>Loading guide...</p>
-          ) : (
-            <>
-              <h2>{currentNode.title}</h2>
-              <p>{currentNode.text}</p>
+            <div className="router-card">
+              {!currentNode ? (
+                <p>Loading guide...</p>
+              ) : (
+                <>
+                  <h2>{currentNode.title}</h2>
+                  <p>{currentNode.text}</p>
 
-              {currentNode.commands && (
-                <div className="command-block">
-                  <h3>CLI Commands</h3>
-                  <pre>
-                    <code>{currentNode.commands.join("\n")}</code>
-                  </pre>
-                </div>
-              )}
+                  {currentNode.commands && (
+                    <div className="command-block">
+                      <h3>CLI Commands</h3>
+                      <pre>
+                        <code>{currentNode.commands.join("\n")}</code>
+                      </pre>
+                    </div>
+                  )}
 
-              {currentNode.notes && (
-                <div className="router-notes">
-                  <h3>Notes</h3>
-                  <ul>
-                    {currentNode.notes.map((note, index) => (
-                      <li key={index}>{note}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                  {currentNode.notes && (
+                    <div className="router-notes">
+                      <h3>Notes</h3>
+                      <ul>
+                        {currentNode.notes.map((note, index) => (
+                          <li key={index}>{note}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
-              {currentNode.type === "question" && currentNode.options && (
-                <div className="decision-options">
-                  {currentNode.options.map((option, index) => (
+                  {currentNode.type === "question" && currentNode.options && (
+                    <div className="decision-options">
+                      {currentNode.options.map((option, index) => (
+                        <button
+                          key={index}
+                          className="choice-button"
+                          onClick={() => handleOptionClick(option.next)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="router-button-row">
                     <button
-                      key={index}
-                      className="choice-button"
-                      onClick={() => handleOptionClick(option.next)}
+                      className="choice-button secondary-choice"
+                      onClick={handleBack}
+                      disabled={history.length <= 1}
                     >
-                      {option.label}
+                      Back
                     </button>
-                  ))}
-                </div>
+
+                    <button className="choice-button" onClick={handleRestart}>
+                      Start Again
+                    </button>
+                  </div>
+                </>
               )}
-
-              <div className="router-button-row">
-                <button
-                  className="choice-button secondary-choice"
-                  onClick={handleBack}
-                  disabled={history.length <= 1}
-                >
-                  Back
-                </button>
-
-                <button className="choice-button" onClick={handleRestart}>
-                  Start Again
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="router-history">
-          <h3>Guide Progress</h3>
-          {history.map((step, index) => (
-            <div key={index} className="history-item">
-              <strong>{step.title}</strong>
-              <p>{step.text}</p>
             </div>
-          ))}
+
+            <div className="router-history">
+              <h3>Guide Progress</h3>
+              {history.map((step, index) => (
+                <div key={index} className="history-item">
+                  <strong>{step.title}</strong>
+                  <p>{step.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }
