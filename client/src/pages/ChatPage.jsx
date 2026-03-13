@@ -31,29 +31,13 @@ export default function ChatPage() {
 
   const needsLogin = (message) => {
     const text = message.toLowerCase();
-
     const protectedKeywords = [
-      "my account",
-      "account",
-      "account number",
-      "billing",
-      "bill",
-      "balance",
-      "due date",
-      "registered address",
-      "my address",
-      "my plan",
-      "my subscription",
-      "my service",
-      "my profile",
-      "my details",
-      "personal info",
-      "account status",
-      "registered email",
-      "registered mobile",
-      "installation address",
+      "my account", "account", "account number", "billing", "bill",
+      "balance", "due date", "registered address", "my address",
+      "my plan", "my subscription", "my service", "my profile",
+      "my details", "personal info", "account status",
+      "registered email", "registered mobile", "installation address",
     ];
-
     return protectedKeywords.some((keyword) => text.includes(keyword));
   };
 
@@ -61,15 +45,10 @@ export default function ChatPage() {
     if (!userInput.trim()) return;
 
     const currentInput = userInput;
-
     setMessages((prev) => [
       ...prev,
-      {
-        sender: "user",
-        text: currentInput,
-      },
+      { sender: "user", text: currentInput },
     ]);
-
     setUserInput("");
 
     if (needsLogin(currentInput) && !token) {
@@ -88,25 +67,16 @@ export default function ChatPage() {
     }
 
     try {
-      const headers = {
-        "Content-Type": "application/json",
-      };
-
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
-      }
+      const headers = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
 
       const res = await fetch("http://localhost:5000/api/chat", {
         method: "POST",
         headers,
-        body: JSON.stringify({
-          message: currentInput,
-          sessionId,
-        }),
+        body: JSON.stringify({ message: currentInput, sessionId }),
       });
 
       const data = await res.json();
-
       setMessages((prev) => [
         ...prev,
         {
@@ -135,21 +105,14 @@ export default function ChatPage() {
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      sendMessage();
-    }
+    if (e.key === "Enter") sendMessage();
   };
 
   const handleNextAction = (action) => {
-    if (action === "outage") {
-      navigate("/outage");
-    } else if (action === "router") {
-      navigate("/router");
-    } else if (action === "login") {
-      navigate("/login");
-    } else if (action === "signup") {
-      navigate("/signup");
-    }
+    if (action === "outage") navigate("/outage");
+    else if (action === "router") navigate("/router");
+    else if (action === "login") navigate("/login");
+    else if (action === "signup") navigate("/signup");
   };
 
   const handleLogout = () => {
@@ -161,6 +124,7 @@ export default function ChatPage() {
 
   return (
     <>
+      {/* ================= Header / Navbar ================= */}
       <header>
         <div className="navbar">
           <div className="logo">
@@ -173,40 +137,122 @@ export default function ChatPage() {
             <span>PLDT Smart Support</span>
           </div>
 
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/chat">Chat Support</Link>
-            <Link to="/outage">Outage Map</Link>
-            <Link to="/router">Router Setup</Link>
+         <nav>
+  {/* Home */}
+  <Link
+    to="/"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/home.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/home white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/home white.png`}
+      alt="Home"
+      className="nav-icon"
+    />
+    <span>Home</span>
+  </Link>
 
-            {!token ? (
-              <>
-                <Link className="auth" to="/login">
-                  Sign In
-                </Link>
-                <Link className="auth" to="/signup">
-                  Register
-                </Link>
-              </>
-            ) : (
-              <>
-                <span className="welcome-user">
-                  Welcome, {user?.firstName || user?.username || "User"}
-                </span>
-                <button className="auth" onClick={handleLogout}>
-                  Logout
-                </button>
-              </>
-            )}
-          </nav>
+  {/* Chat */}
+  <Link
+    to="/chat"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/chat.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/chat white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/chat white.png`}
+      alt="Chat"
+      className="nav-icon"
+    />
+    <span>Chat Support</span>
+  </Link>
+
+  {/* Outage Map */}
+  <Link
+    to="/outage"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/map.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/map white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/map white.png`}
+      alt="Outage Map"
+      className="nav-icon"
+    />
+    <span>Outage Map</span>
+  </Link>
+
+  {/* Router */}
+  <Link
+    to="/router"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/router.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/router white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/router white.png`}
+      alt="Router Setup"
+      className="nav-icon"
+    />
+    <span>Router Setup</span>
+  </Link>
+
+  {/* Login */}
+  {!token ? (
+    <Link
+      to="/login"
+      className="nav-link auth"
+      onMouseEnter={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login.png`;
+      }}
+      onMouseLeave={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+      }}
+    >
+      <img
+        src={`${import.meta.env.BASE_URL}images/login white.png`}
+        alt="Sign In"
+        className="nav-icon"
+      />
+      <span>Sign In</span>
+    </Link>
+  ) : null}
+</nav>
         </div>
       </header>
 
+      {/* ================= Chat Section ================= */}
       <section className="chat-container">
         <h1>PLDT Virtual Assistant</h1>
         <p className="chat-subtitle">
-          Ask general questions anytime. Login is only needed for
-          account-specific concerns.
+          Ask general questions anytime. Login is only needed for account-specific concerns.
         </p>
 
         <div className="chat-box">
@@ -216,7 +262,6 @@ export default function ChatPage() {
               className={msg.sender === "bot" ? "bot-message" : "user-message"}
             >
               <p>{msg.text}</p>
-
               {msg.sender === "bot" &&
                 (msg.nextAction === "outage" ||
                   msg.nextAction === "router" ||

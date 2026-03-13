@@ -17,6 +17,7 @@ export default function HomePage() {
     <>
       <header>
         <div className="navbar">
+          {/* Logo */}
           <div className="logo">
             <img
               src={`${import.meta.env.BASE_URL}images/logo.png`}
@@ -28,15 +29,118 @@ export default function HomePage() {
           </div>
 
           <nav>
-            <Link to="/">Home</Link>
-            <Link to="/chat">Chat Support</Link>
-            <Link to="/outage">Outage Map</Link>
-            <Link to="/router">Router Setup</Link>
+            {/* Home */}
+            <Link
+              to="/"
+              className="nav-link"
+              onMouseEnter={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/home.png`;
+              }}
+              onMouseLeave={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/home white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/home white.png`}
+                alt="Home"
+                className="nav-icon"
+              />
+              <span>Home</span>
+            </Link>
 
+            {/* Chat */}
+            <Link
+              to="/chat"
+              className="nav-link"
+              onMouseEnter={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/chat.png`;
+              }}
+              onMouseLeave={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/chat white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/chat white.png`}
+                alt="Chat"
+                className="nav-icon"
+              />
+              <span>Chat Support</span>
+            </Link>
+
+            {/* Outage Map */}
+            <Link
+              to="/outage"
+              className="nav-link"
+              onMouseEnter={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/map.png`;
+              }}
+              onMouseLeave={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/map white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/map white.png`}
+                alt="Outage Map"
+                className="nav-icon"
+              />
+              <span>Outage Map</span>
+            </Link>
+
+            {/* Router */}
+            <Link
+              to="/router"
+              className="nav-link"
+              onMouseEnter={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/router.png`;
+              }}
+              onMouseLeave={e => {
+                const img = e.currentTarget.querySelector("img");
+                img.src = `${import.meta.env.BASE_URL}images/router white.png`;
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/router white.png`}
+                alt="Router Setup"
+                className="nav-icon"
+              />
+              <span>Router Setup</span>
+            </Link>
+
+            {/* Auth */}
             {!token ? (
               <>
-                <Link className="auth" to="/login">Sign In</Link>
-                <Link className="auth" to="/signup">Register</Link>
+                {/* Sign In */}
+                <Link
+                  to="/login"
+                  className="nav-link auth"
+                  onMouseEnter={e => {
+                    const img = e.currentTarget.querySelector("img");
+                    img.src = `${import.meta.env.BASE_URL}images/login.png`;
+                  }}
+                  onMouseLeave={e => {
+                    const img = e.currentTarget.querySelector("img");
+                    img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+                  }}
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/login white.png`}
+                    alt="Sign In"
+                    className="nav-icon"
+                  />
+                  <span>Sign In</span>
+                </Link>
+
+                {/* Register */}
+                <Link to="/signup" className="nav-link auth">
+                  <span>Register</span>
+                </Link>
               </>
             ) : (
               <>
@@ -52,7 +156,8 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="hero public-hero">
+      {/* Hero Section */}
+      <section className="hero-frame">
         <div className="hero-content">
           <h1>PLDT Smart Support System</h1>
           <p>
@@ -68,6 +173,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Features */}
       <section className="features">
         <Link to="/chat" className="feature-box-link">
           <div className="feature-box">

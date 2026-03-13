@@ -28,6 +28,47 @@ body,
 /* =========================
    NAVBAR
 ========================= */
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+/* Navbar links container */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* space between icon and text */
+  padding: 5px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: #000; /* default text color */
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Icon size */
+.nav-icon {
+  width: 24px;  /* adjust to match logo size */
+  height: 24px; /* adjust to match logo size */
+}
+
+/* Hover effect */
+.nav-link:hover {
+  background-color: #e0f0ff; /* light blue background */
+  transform: scale(1.05); /* slight zoom effect */
+  cursor: pointer;
+}
+
+/* Optional: change text color on hover */
+.nav-link:hover span {
+  color: #060606; /* or any accent color */
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -660,6 +701,7 @@ body,
     padding: 24px 16px;
   }
 }
+
 .router-button-row {
   margin-top: 20px;
   display: flex;
@@ -691,4 +733,31 @@ body,
 
 .outage-location-link:hover {
   text-decoration: underline;
+}
+
+/* Home icon */
+.home-icon {
+  transition: 0.3s;
+}
+.home-icon:hover,
+.nav-link:hover .home-icon {
+  content: url('../images/home.png');
+}
+
+/* Chat icon */
+.chat-icon {
+  transition: 0.3s;
+}
+.chat-icon:hover,
+.nav-link:hover .chat-icon {
+  content: url('../images/chat.png');
+}
+
+/* Map icon */
+.map-icon {
+  transition: 0.3s;
+}
+.map-icon:hover,
+.nav-link:hover .map-icon {
+  content: url('../images/map.png');
 }

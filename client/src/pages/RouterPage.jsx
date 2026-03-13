@@ -24,12 +24,9 @@ export default function RouterPage() {
     try {
       const res = await fetch("http://localhost:5000/api/router/decision", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nextId }),
       });
-
       const data = await res.json();
       setCurrentNode(data);
       setHistory((prev) => [...prev, data]);
@@ -40,10 +37,8 @@ export default function RouterPage() {
 
   const handleBack = () => {
     if (history.length <= 1) return;
-
     const updatedHistory = history.slice(0, -1);
     const previousNode = updatedHistory[updatedHistory.length - 1];
-
     setHistory(updatedHistory);
     setCurrentNode(previousNode);
   };
@@ -68,6 +63,7 @@ export default function RouterPage() {
 
   return (
     <>
+      {/* ================= Header / Navbar ================= */}
       <header>
         <div className="navbar">
           <div className="logo">
@@ -80,35 +76,118 @@ export default function RouterPage() {
             <span>PLDT Smart Support</span>
           </div>
 
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/chat">Chat Support</Link>
-            <Link to="/outage">Outage Map</Link>
-            <Link to="/router">Router Setup</Link>
+         <nav>
+  {/* Home */}
+  <Link
+    to="/"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/home.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/home white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/home white.png`}
+      alt="Home"
+      className="nav-icon"
+    />
+    <span>Home</span>
+  </Link>
 
-            {!token ? (
-              <>
-                <Link className="auth" to="/login">
-                  Sign In
-                </Link>
-                <Link className="auth" to="/signup">
-                  Register
-                </Link>
-              </>
-            ) : (
-              <>
-                <span className="welcome-user">
-                  Welcome, {user?.firstName || user?.username || "User"}
-                </span>
-                <button className="auth" onClick={handleLogout}>
-                  Logout
-                </button>
-              </>
-            )}
-          </nav>
+  {/* Chat */}
+  <Link
+    to="/chat"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/chat.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/chat white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/chat white.png`}
+      alt="Chat"
+      className="nav-icon"
+    />
+    <span>Chat Support</span>
+  </Link>
+
+  {/* Outage Map */}
+  <Link
+    to="/outage"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/map.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/map white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/map white.png`}
+      alt="Outage Map"
+      className="nav-icon"
+    />
+    <span>Outage Map</span>
+  </Link>
+
+  {/* Router */}
+  <Link
+    to="/router"
+    className="nav-link"
+    onMouseEnter={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/router.png`;
+    }}
+    onMouseLeave={e => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/router white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/router white.png`}
+      alt="Router Setup"
+      className="nav-icon"
+    />
+    <span>Router Setup</span>
+  </Link>
+
+  {/* Login */}
+  {!token ? (
+    <Link
+      to="/login"
+      className="nav-link auth"
+      onMouseEnter={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login.png`;
+      }}
+      onMouseLeave={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+      }}
+    >
+      <img
+        src={`${import.meta.env.BASE_URL}images/login white.png`}
+        alt="Sign In"
+        className="nav-icon"
+      />
+      <span>Sign In</span>
+    </Link>
+  ) : null}
+</nav>
         </div>
       </header>
 
+      {/* ================= Router Section ================= */}
       <section className="router-section">
         <h1>Cisco Router Configuration & Troubleshooting</h1>
 
