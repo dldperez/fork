@@ -155,28 +155,35 @@ export default function RouterPage() {
               />
               <span>Router Setup</span>
             </Link>
+{!token ? (
+  <Link
+    to="/login"
+    className="nav-link auth"
+    onMouseEnter={(e) => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/login.png`;
+    }}
+    onMouseLeave={(e) => {
+      const img = e.currentTarget.querySelector("img");
+      img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+    }}
+  >
+    <img
+      src={`${import.meta.env.BASE_URL}images/login white.png`}
+      alt="Sign In"
+      className="nav-icon"
+    />
+    <span>Sign In</span>
+  </Link>
+) : (
+  <button className="auth" onClick={handleLogout}>
+    Logout
+  </button>
+)}
 
-            {!token ? (
-              <Link
-                to="/login"
-                className="nav-link auth"
-                onMouseEnter={(e) => {
-                  const img = e.currentTarget.querySelector("img");
-                  img.src = `${import.meta.env.BASE_URL}images/login.png`;
-                }}
-                onMouseLeave={(e) => {
-                  const img = e.currentTarget.querySelector("img");
-                  img.src = `${import.meta.env.BASE_URL}images/login white.png`;
-                }}
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}images/login white.png`}
-                  alt="Sign In"
-                  className="nav-icon"
-                />
-                <span>Sign In</span>
-              </Link>
-            ) : null}
+
+
+
           </nav>
         </div>
       </header>
@@ -189,77 +196,81 @@ export default function RouterPage() {
       >
         <div className="router-page-overlay">
           <section className="router-section">
-            <h1>Cisco Router Configuration & Troubleshooting</h1>
+  <h1>Cisco Router Configuration & Troubleshooting</h1>
 
-            <div className="router-card">
-              {!currentNode ? (
-                <p>Loading guide...</p>
-              ) : (
-                <>
-                  <h2>{currentNode.title}</h2>
-                  <p>{currentNode.text}</p>
+  <div className="router-content-row">
+    {/* Left: Current step / guide */}
+    <div className="router-card">
+      {!currentNode ? (
+        <p>Loading guide...</p>
+      ) : (
+        <>
+          <h2>{currentNode.title}</h2>
+          <p>{currentNode.text}</p>
 
-                  {currentNode.commands && (
-                    <div className="command-block">
-                      <h3>CLI Commands</h3>
-                      <pre>
-                        <code>{currentNode.commands.join("\n")}</code>
-                      </pre>
-                    </div>
-                  )}
-
-                  {currentNode.notes && (
-                    <div className="router-notes">
-                      <h3>Notes</h3>
-                      <ul>
-                        {currentNode.notes.map((note, index) => (
-                          <li key={index}>{note}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {currentNode.type === "question" && currentNode.options && (
-                    <div className="decision-options">
-                      {currentNode.options.map((option, index) => (
-                        <button
-                          key={index}
-                          className="choice-button"
-                          onClick={() => handleOptionClick(option.next)}
-                        >
-                          {option.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="router-button-row">
-                    <button
-                      className="choice-button secondary-choice"
-                      onClick={handleBack}
-                      disabled={history.length <= 1}
-                    >
-                      Back
-                    </button>
-
-                    <button className="choice-button" onClick={handleRestart}>
-                      Start Again
-                    </button>
-                  </div>
-                </>
-              )}
+          {currentNode.commands && (
+            <div className="command-block">
+              <h3>CLI Commands</h3>
+              <pre>
+                <code>{currentNode.commands.join("\n")}</code>
+              </pre>
             </div>
+          )}
 
-            <div className="router-history">
-              <h3>Guide Progress</h3>
-              {history.map((step, index) => (
-                <div key={index} className="history-item">
-                  <strong>{step.title}</strong>
-                  <p>{step.text}</p>
-                </div>
+          {currentNode.notes && (
+            <div className="router-notes">
+              <h3>Notes</h3>
+              <ul>
+                {currentNode.notes.map((note, index) => (
+                  <li key={index}>{note}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {currentNode.type === "question" && currentNode.options && (
+            <div className="decision-options">
+              {currentNode.options.map((option, index) => (
+                <button
+                  key={index}
+                  className="choice-button"
+                  onClick={() => handleOptionClick(option.next)}
+                >
+                  {option.label}
+                </button>
               ))}
             </div>
-          </section>
+          )}
+
+          <div className="router-button-row">
+            <button
+              className="choice-button secondary-choice"
+              onClick={handleBack}
+              disabled={history.length <= 1}
+            >
+              Back
+            </button>
+
+            <button className="choice-button" onClick={handleRestart}>
+              Start Again
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+
+    {/* Right: Progress history */}
+    <div className="router-history">
+      <h3>Guide Progress</h3>
+      {history.map((step, index) => (
+        <div key={index} className="history-item">
+          <strong>{step.title}</strong>
+          <p>{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
         </div>
       </div>
     </>

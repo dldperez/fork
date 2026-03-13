@@ -352,13 +352,73 @@ nav a {
   box-shadow: var(--shadow-soft);
 }
 
+
+
+
+
+
+
+
+
+
+/* =========================
+   ROUTER PAGE
+========================= */
 /* =========================
    ROUTER PAGE
 ========================= */
 .router-section {
   text-align: center;
   padding: 40px 20px;
+  position: relative; /* allow overlay positioning */
+  z-index: 1;
 }
+
+/* Dark transparent layer */
+.router-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5); /* semi-transparent black */
+  z-index: -1; /* put it behind content */
+  border-radius: 10px; /* optional, matches section corners */
+}
+
+/* Existing cards, buttons, and content stay above the overlay */
+.router-card,
+.decision-options,
+.router-history,
+.command-block,
+.router-notes {
+  position: relative;
+  z-index: 2;
+}
+
+/* Make main titles and headings white */
+.router-section h1,
+.router-section h2,
+.router-section h3,
+.router-section .router-card h2,
+.router-card p,
+.router-history strong,
+.router-history p {
+  color: #000000;
+}
+/* =========================
+   ROUTER PAGE - Make dynamic titles/text black
+========================= */
+
+
+/* If "Guide Progress" is inside a paragraph, span, or label */
+.router-section p,
+.router-section span,
+.router-section label {
+  color: #000000;
+}
+
 
 .router-card {
   background: white;
@@ -391,12 +451,8 @@ nav a {
   opacity: 0.9;
 }
 
-.router-history {
-  width: 60%;
-  max-width: 700px;
-  margin: 30px auto 0;
-  text-align: left;
-}
+
+
 
 .command-block {
   margin-top: 20px;
@@ -419,6 +475,49 @@ nav a {
 .router-notes ul {
   padding-left: 20px;
 }
+
+/* =========================
+   ROUTER PAGE - Side by side layout
+========================= */
+/* Container for guide + progress */
+.router-content-row {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+
+
+/* Row for guide + progress side by side */
+.router-content-row {
+  display: flex;
+  gap: 20px;               /* space between columns */
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;          /* responsive: stack on smaller screens */
+}
+
+/* Left: guide */
+.router-card {
+  flex: 2;                  /* bigger column */
+  min-width: 300px;         /* avoid shrinking too much */
+}
+
+/* Right: progress */
+.router-history {
+  flex: 1;                  /* smaller column */
+  min-width: 200px;
+}
+
+
+
+
+
+
+
 
 /* =========================
    LOGIN / SIGNUP
@@ -762,7 +861,157 @@ nav a {
   content: url('../images/map.png');
 }
 
-.router-page-bg {
+
+
+
+
+/* ================= Outage Page Background ================= */
+.outage-bg {
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: white; /* default for page outside panel */
+}
+
+.overlay {
+  background-color: transparent; /* remove black tint */
+  padding: 1px;
+  border-radius: 10px;
+}
+
+/* Page Title & Last Refresh */
+.outage-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.last-refresh {
+  margin-bottom: 20px;
+}
+
+/* ================= Map + Status Layout ================= */
+.map-status-container {
+  display: flex;
+  gap: 20px;
+  height: 90vh; /* combined height of map + panel */
+}
+
+/* Map wrapper */
+.leaflet-map-wrapper {
+  flex: 2; /* take more space */
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%; /* fill container */
+}
+
+/* Map itself */
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= Outage Status Panel ================= */
+.outage-list {
+  flex: 1; /* panel on the right */
+  background-color: rgba(255, 255, 255, 0.9); /* light semi-transparent */
+  padding: 15px;
+  border-radius: 10px;
+  overflow-y: auto;
+  max-height: 100%;
+  color: #000 !important; /* make all text black */
+}
+
+.outage-list h2,
+.outage-list p,
+.outage-list span {
+  color: #000 !important; /* ensure black text */
+}
+
+/* Individual outage items */
+.history-item {
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding-bottom: 10px;
+}
+
+/* Location buttons */
+.outage-location-link {
+  background: none;
+  border: none;
+  color: #000 !important; /* force black for location names */
+  font-weight: bold;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.outage-location-link:hover {
+  text-decoration: underline;
+}
+
+/* ================= Header / Navbar ================= */
+.welcome-user {
+  margin-right: 10px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.auth {
+  background-color: #ff4d4d;
+  border: none;
+  padding: 5px 10px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.auth:hover {
+  background-color: #e60000;
+}
+
+
+
+
+
+
+
+
+
+body, html {
+  height: 100%;
+  margin: 0;
+  overflow-y: auto; /* enables outer scroll */
+}
+
+
+/* Home Page Background */
+.home-page-bg {
+  position: relative;
+  min-height: 100vh;    /* full viewport */
+  width: 100%;
+  background-image: url('../images/home-bg.jpg'); /* only the image */
+  background-size: cover;         /* fill screen, keep aspect ratio */
+  background-position: center;    /* center the image */
+  background-repeat: no-repeat;   /* no tiling */
+}
+
+
+/* Optional overlay for readability */
+.home-page-overlay {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 100px 20px 80px;
+  background-color: rgba(201, 199, 199, 0.3); /* semi-transparent overlay */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.map-page-bg {
   min-height: 100vh;
   width: 100%;
   background-size: cover;
@@ -771,8 +1020,137 @@ nav a {
   background-attachment: scroll;
 }
 
-.router-page-overlay {
+.map-page-overlay {
   min-height: 100vh;
   width: 100%;
   padding: 30px 20px 80px;
+}
+
+
+
+
+
+
+
+
+
+
+/* Chat background & overlay */
+.chat-bg {
+  position: relative;
+  height: 100vh; /* full viewport */
+  width: 100%;
+  background-image: url('../images/chat-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Blur overlay */
+.chat-bg::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px);
+  z-index: 1;
+}
+
+/* Content on top of blur */
+.chat-overlay  {
+  position: relative;
+  z-index: 2;
+  height: 100vh; /* fill viewport */
+  width: 100%;
+  padding: 10px 20px 20px; /* minimal top padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* align top */
+  color: white; /* default color for all text inside */
+}
+
+/* Chat overlay title and subtitle */
+.chat-overlay h1,
+.chat-overlay .chat-subtitle {
+  color: white; /* makes title and subtitle white */
+}
+
+
+
+/* Chat box scroll */
+.chat-box {
+  width: 100%;
+  max-width: 600px;
+  height: 300px;        /* smaller height */
+  overflow-y: auto;     /* vertical scroll only */
+  padding: 10px;        /* less padding inside */
+  margin: 10px 0;       /* smaller margin */
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+
+/* Optional: custom scrollbar */
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.4);
+  border-radius: 4px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+}
+
+
+
+/* Individual messages inside chat box */
+.bot-message, .user-message {
+  padding: 1px 1px;          /* smaller padding inside each response */
+  margin-bottom: 1px;          /* smaller space between messages */
+  border-radius: 6px;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+/* Chat input stays at bottom */
+.chat-input {
+  width: 100%;
+  max-width: 600px;
+  display: center;
+  gap: 6px;
+}
+
+.chat-input {
+  display: flex;
+  justify-content: flex-end; /* move to right side */
+  gap: 10px;
+  width: 100%;
+  max-width: 600px; /* match chat box width */
+  margin-top: 10px;
+}
+
+.chat-input input {
+  flex: 1; /* input expands to fill available space */
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.chat-input button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background-color: #ff0000; /* or any color you like */
+  color: white;
+  cursor: pointer;
 }

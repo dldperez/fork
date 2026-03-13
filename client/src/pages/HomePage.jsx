@@ -17,7 +17,6 @@ export default function HomePage() {
     <>
       <header>
         <div className="navbar">
-          {/* Logo */}
           <div className="logo">
             <img
               src={`${import.meta.env.BASE_URL}images/logo.png`}
@@ -29,7 +28,7 @@ export default function HomePage() {
           </div>
 
           <nav>
-            {/* Home */}
+            {/* Nav links */}
             <Link
               to="/"
               className="nav-link"
@@ -50,7 +49,6 @@ export default function HomePage() {
               <span>Home</span>
             </Link>
 
-            {/* Chat */}
             <Link
               to="/chat"
               className="nav-link"
@@ -71,7 +69,6 @@ export default function HomePage() {
               <span>Chat Support</span>
             </Link>
 
-            {/* Outage Map */}
             <Link
               to="/outage"
               className="nav-link"
@@ -92,7 +89,6 @@ export default function HomePage() {
               <span>Outage Map</span>
             </Link>
 
-            {/* Router */}
             <Link
               to="/router"
               className="nav-link"
@@ -116,7 +112,6 @@ export default function HomePage() {
             {/* Auth */}
             {!token ? (
               <>
-                {/* Sign In */}
                 <Link
                   to="/login"
                   className="nav-link auth"
@@ -136,8 +131,6 @@ export default function HomePage() {
                   />
                   <span>Sign In</span>
                 </Link>
-
-                {/* Register */}
                 <Link to="/signup" className="nav-link auth">
                   <span>Register</span>
                 </Link>
@@ -156,51 +149,57 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="hero-frame">
-        <div className="hero-content">
-          <h1>PLDT Smart Support System</h1>
-          <p>
-            Ask general questions anytime, check outage updates, and access
-            router setup guidance. Login is only needed for account-specific concerns.
-          </p>
+      {/* Hero + Features on Background */}
+      <section
+        className="home-pg-bg"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${import.meta.env.BASE_URL}images/home-bg.jpg)`,
+        }}
+      >
+        <div className="home-page-overlay">
+          {/* Hero Content */}
+          <div className="hero-content">
+            <h1>PLDT Smart Support System</h1>
+            <p>
+              Ask general questions anytime, check outage updates, and access router setup guidance. Login is only needed for account-specific concerns.
+            </p>
+            <div className="hero-actions">
+              <Link to="/chat" className="btn-signup">
+                Start Chatting
+              </Link>
+            </div>
+          </div>
 
-          <div className="hero-actions">
-            <Link to="/chat" className="btn-signup">
-              Start Chatting
+          {/* Features on top of background */}
+          <section className="features">
+            <Link to="/chat" className="feature-box-link">
+              <div className="feature-box">
+                <h2>AI-Powered Chatbot</h2>
+                <p>
+                  Ask support questions anytime. General assistance is available even without login.
+                </p>
+              </div>
             </Link>
-          </div>
+
+            <Link to="/outage" className="feature-box-link">
+              <div className="feature-box">
+                <h2>Real-Time Outage Map</h2>
+                <p>
+                  View service interruption updates and affected locations in your area.
+                </p>
+              </div>
+            </Link>
+
+            <Link to="/router" className="feature-box-link">
+              <div className="feature-box">
+                <h2>Router Setup Guide</h2>
+                <p>
+                  Follow step-by-step instructions for router troubleshooting and Wi-Fi setup.
+                </p>
+              </div>
+            </Link>
+          </section>
         </div>
-      </section>
-
-      {/* Features */}
-      <section className="features">
-        <Link to="/chat" className="feature-box-link">
-          <div className="feature-box">
-            <h2>AI-Powered Chatbot</h2>
-            <p>
-              Ask support questions anytime. General assistance is available even without login.
-            </p>
-          </div>
-        </Link>
-
-        <Link to="/outage" className="feature-box-link">
-          <div className="feature-box">
-            <h2>Real-Time Outage Map</h2>
-            <p>
-              View service interruption updates and affected locations in your area.
-            </p>
-          </div>
-        </Link>
-
-        <Link to="/router" className="feature-box-link">
-          <div className="feature-box">
-            <h2>Router Setup Guide</h2>
-            <p>
-              Follow step-by-step instructions for router troubleshooting and Wi-Fi setup.
-            </p>
-          </div>
-        </Link>
       </section>
     </>
   );
