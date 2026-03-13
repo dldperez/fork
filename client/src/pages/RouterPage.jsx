@@ -176,9 +176,15 @@ export default function RouterPage() {
     <span>Sign In</span>
   </Link>
 ) : (
-  <button className="auth" onClick={handleLogout}>
-    Logout
-  </button>
+  <>
+    <span className="welcome-user">
+      Welcome, {user?.firstName || user?.username || "User"}
+    </span>
+
+    <button className="auth" onClick={handleLogout}>
+      Logout
+    </button>
+  </>
 )}
 
 
