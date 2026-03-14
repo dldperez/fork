@@ -155,26 +155,35 @@ export default function RouterPage() {
               />
               <span>Router Setup</span>
             </Link>
+
+{/* Auth */}
 {!token ? (
-  <Link
-    to="/login"
-    className="nav-link auth"
-    onMouseEnter={(e) => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/login.png`;
-    }}
-    onMouseLeave={(e) => {
-      const img = e.currentTarget.querySelector("img");
-      img.src = `${import.meta.env.BASE_URL}images/login white.png`;
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}images/login white.png`}
-      alt="Sign In"
-      className="nav-icon"
-    />
-    <span>Sign In</span>
-  </Link>
+  <>
+    <Link
+      to="/login"
+      className="nav-link auth"
+      onMouseEnter={(e) => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login.png`;
+      }}
+      onMouseLeave={(e) => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+      }}
+    >
+      <img
+        src={`${import.meta.env.BASE_URL}images/login white.png`}
+        alt="Sign In"
+        className="nav-icon"
+      />
+      <span>Sign In</span>
+    </Link>
+
+    {/* Register button */}
+    <Link to="/signup" className="nav-link register-btn">
+      <span>Register</span>
+    </Link>
+  </>
 ) : (
   <>
     <span className="welcome-user">
@@ -188,8 +197,6 @@ export default function RouterPage() {
 )}
 
 
-
-
           </nav>
         </div>
       </header>
@@ -197,12 +204,12 @@ export default function RouterPage() {
       <div
         className="router-page-bg"
         style={{
-          backgroundImage: `linear-gradient(rgba(245, 245, 245, 0.88), rgba(245, 245, 245, 0.88)), url(${import.meta.env.BASE_URL}images/router-bg.jpg)`,
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${import.meta.env.BASE_URL}images/routers-bg.jpg)`,
         }}
       >
         <div className="router-page-overlay">
           <section className="router-section">
-  <h1>Cisco Router Configuration & Troubleshooting</h1>
+  <h1 style={{ color: "white" }}>Cisco Router Configuration & Troubleshooting</h1>
 
   <div className="router-content-row">
     {/* Left: Current step / guide */}
@@ -267,7 +274,7 @@ export default function RouterPage() {
 
     {/* Right: Progress history */}
     <div className="router-history">
-      <h3>Guide Progress</h3>
+      <h3 style={{ color: "white" }}>Guide Progress</h3>
       {history.map((step, index) => (
         <div key={index} className="history-item">
           <strong>{step.title}</strong>

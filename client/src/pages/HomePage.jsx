@@ -153,7 +153,7 @@ export default function HomePage() {
       <section
         className="home-pg-bg"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${import.meta.env.BASE_URL}images/home-bg.jpg)`,
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${import.meta.env.BASE_URL}images/homes-bg.jpg)`,
         }}
       >
         <div className="home-page-overlay">
@@ -172,32 +172,63 @@ export default function HomePage() {
 
           {/* Features on top of background */}
           <section className="features">
-            <Link to="/chat" className="feature-box-link">
-              <div className="feature-box">
-                <h2>AI-Powered Chatbot</h2>
-                <p>
-                  Ask support questions anytime. General assistance is available even without login.
-                </p>
-              </div>
-            </Link>
+           <Link to="/chat" className="feature-box-link">
+  <div className="feature-box chatbot-box">
 
-            <Link to="/outage" className="feature-box-link">
-              <div className="feature-box">
-                <h2>Real-Time Outage Map</h2>
-                <p>
-                  View service interruption updates and affected locations in your area.
-                </p>
-              </div>
-            </Link>
+    <img
+      src={`${import.meta.env.BASE_URL}images/chats.gif`}
+      alt="Chatbot Animation"
+      className="chatbot-gif"
+    />
 
-            <Link to="/router" className="feature-box-link">
-              <div className="feature-box">
-                <h2>Router Setup Guide</h2>
-                <p>
-                  Follow step-by-step instructions for router troubleshooting and Wi-Fi setup.
-                </p>
-              </div>
-            </Link>
+    <div className="chatbot-text">
+      <h2>AI-Powered Chatbot</h2>
+      <p>
+        Ask support questions anytime. General assistance is available even without login.
+      </p>
+    </div>
+
+  </div>
+</Link>
+
+          <Link to="/outage" className="feature-box-link">
+  <div className="feature-box outage-box">
+
+    <img
+      src={`${import.meta.env.BASE_URL}images/map.gif`}
+      alt="Outage Animation"
+      className="outage-gif"
+    />
+
+    <div className="outage-text">
+      <h2>Real-Time Outage Map</h2>
+      <p>
+        View service interruption updates and affected locations in your area.
+      </p>
+    </div>
+
+  </div>
+</Link>
+
+           <Link to="/router" className="feature-box-link">
+  <div className="feature-box router-box">
+
+    <img
+      src={`${import.meta.env.BASE_URL}images/gears.gif`}
+      alt="Router Animation"
+      className="router-gif"
+    />
+
+    <div className="router-text">
+      <h2>Router Setup Guide</h2>
+      <p>
+        Follow step-by-step instructions for router troubleshooting and Wi-Fi setup.
+      </p>
+    </div>
+
+  </div>
+</Link>
+
           </section>
         </div>
       </section>

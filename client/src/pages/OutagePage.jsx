@@ -176,35 +176,40 @@ export default function OutagePage() {
 
       {/* Auth */}
       {!token ? (
-        <Link
-          to="/login"
-          className="nav-link auth"
-          onMouseEnter={e => {
-            const img = e.currentTarget.querySelector("img");
-            img.src = `${import.meta.env.BASE_URL}images/login.png`;
-          }}
-          onMouseLeave={e => {
-            const img = e.currentTarget.querySelector("img");
-            img.src = `${import.meta.env.BASE_URL}images/login white.png`;
-          }}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}images/login white.png`}
-            alt="Sign In"
-            className="nav-icon"
-          />
-          <span>Sign In</span>
-        </Link>
-      ) : (
-        <>
-          <span className="welcome-user">
-            Welcome, {user?.firstName || user?.username || "User"}
-          </span>
-          <button className="auth" onClick={handleLogout}>
-            Logout
-          </button>
-        </>
-      )}
+  <>
+    <Link
+      to="/login"
+      className="nav-link auth"
+      onMouseEnter={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login.png`;
+      }}
+      onMouseLeave={e => {
+        const img = e.currentTarget.querySelector("img");
+        img.src = `${import.meta.env.BASE_URL}images/login white.png`;
+      }}
+    >
+      <img
+        src={`${import.meta.env.BASE_URL}images/login white.png`}
+        alt="Sign In"
+        className="nav-icon"
+      />
+      <span>Sign In</span>
+    </Link>
+    <Link to="/signup" className="nav-link register-btn">
+      <span>Register</span>
+    </Link>
+  </>
+) : (
+  <>
+    <span className="welcome-user">
+      Welcome, {user?.firstName || user?.username || "User"}
+    </span>
+    <button className="auth" onClick={handleLogout}>
+      Logout
+    </button>
+  </>
+)}
     </nav>
   </div>
 </header>
